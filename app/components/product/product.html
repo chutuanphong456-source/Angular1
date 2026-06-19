@@ -1,0 +1,58 @@
+<div style="padding: 10px; font-family: sans-serif;">
+  <div style="text-align: center;">
+  </div>
+  <hr> <div style="border: 1px solid black; padding: 15px; margin-bottom: 20px; width: 400px; background-color: lightgray;">
+    <h3>{{ isEditing ? 'Cập Nhật Sản Phẩm' : 'Thêm Sản Phẩm Mới' }}</h3>
+    <form (ngSubmit)="saveProduct()">
+      <p>
+        Tên sản phẩm: <br>
+        <input type="text" [(ngModel)]="newProduct.name" name="name" required style="width: 100%;">
+      </p>
+      <p>
+        Giá tiền: <br>
+        <input type="number" [(ngModel)]="newProduct.price" name="price" required style="width: 100%;">
+      </p>
+      <p>
+        Mô tả <br>
+        <textarea [(ngModel)]="newProduct.description" name="description" style="width: 100%;" rows="3"></textarea>
+      </p>
+
+      <button type="submit" style="padding: 5px 10px; cursor: pointer;">
+        {{ isEditing ? 'Cập nhật ngay' : 'Thêm vào danh sách' }}
+      </button>
+
+      <button *ngIf="isEditing" type="button" (click)="resetForm()" style="padding: 5px 10px; margin-left: 10px; cursor: pointer;">
+        Hủy bỏ
+      </button>
+    </form>
+  </div>
+
+  <h3>DANH SÁCH SẢN PHẨM HIỆN CÓ</h3>
+  <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; border-collapse: collapse;">
+    <thead>
+      <tr style="background-color: yellow;"> <th>Mã ID</th>
+        <th>Tên sản phẩm</th>
+        <th>Giá sản phẩm</th>
+        <th>Mô tả</th>
+        <th>Chức năng</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of products">
+        <td>{{ p.id }}</td>
+        <td><b>{{ p.name }}</b></td>
+        <td>{{ p.price }}</td>
+        <td>{{ p.description }}</td>
+        <td align="center">
+          <button (click)="editProduct(p)" style="background-color: rgb(19, 238, 23); cursor: pointer;">Sửa</button>
+          <button (click)="deleteProduct(p.id)" style="background-color: red; color: white; cursor: pointer; margin-left: 5px;">Xóa</button>
+        </td>
+      </tr>
+      <tr *ngIf="products.length === 0">
+        <td colspan="5" align="center" style="color: red; font-style: italic; padding: 25px;">
+          Hiện tại chưa có dữ liệu
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
